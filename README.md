@@ -144,7 +144,7 @@ hardware/
 
 ## 3. Firmware ESP32
 
-`firmware/esp32-classroom/`: PlatformIO + Arduino, board `esp32-c3-devkitm-1`, USB CDC. Thư viện: ArduinoWebsockets, ArduinoJson 7, Adafruit SSD1306, Preferences (NVS).
+`firmware/esp32-classroom/`: PlatformIO + Arduino, board `esp32-c3-devkitm-1`, USB CDC. PlatformIO sinh cấu hình VS Code từ SDK của máy hiện tại khi mở thư mục firmware. Nếu cần sinh lại, chạy `pio project init --ide vscode` trong thư mục đó. Thư viện: ArduinoWebsockets, ArduinoJson 7, Adafruit SSD1306, Preferences (NVS).
 
 ```bash
 cp firmware/esp32-classroom/include/device_config.example.h firmware/esp32-classroom/include/device_config.h
@@ -234,6 +234,14 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 npm run db:migrate
 npm start                     # http://localhost:3000/register
 ```
+
+**Khóa OpenRouter.** Cấp `OPENROUTER_API_KEY` qua môi trường của máy chủ hoặc trình quản lý secret. Để dùng một khóa với cấu hình hiện tại của app, chuyển biến đó sang `OPENROUTER_API_KEYS` khi chạy:
+
+```bash
+OPENROUTER_API_KEYS="$OPENROUTER_API_KEY" npm start
+```
+
+App nhận `OPENROUTER_API_KEYS` để hỗ trợ cả danh sách khóa. Chỉ cấu hình trên server và giữ giá trị ngoài Git.
 
 **Demo không cần phần cứng.** Đặt `ENABLE_SIMULATOR=true`, chạy `npm run demo:create -- <email-giao-vien>` (lúc app đang dừng) để tạo lớp 10 học sinh, đề 10 câu và phòng chờ. Sau đó mở phòng → **Mở nhận thiết bị**, rồi vào phòng bằng `/simulator`, `/device` hoặc `/student`.
 
