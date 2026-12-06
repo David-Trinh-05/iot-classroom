@@ -1,2 +1,6 @@
 .pio/
 include/device_config.h
+
+# PlatformIO writes these using the local SDK and debugger paths.
+.vscode/c_cpp_properties.json
+.vscode/launch.json
