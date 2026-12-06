@@ -257,3 +257,7 @@ App nhận `OPENROUTER_API_KEYS` để hỗ trợ cả danh sách khóa. Chỉ c
 | `GEMINI_API_KEY` / `OPENROUTER_API_KEYS` | Bật tính năng AI ôn tập (chỉ lưu ở server) |
 
 Vận hành: `npm run db:backup`, `npm run db:restore -- <file> --confirm-replace`, `npm run teacher:reset-password`.
+
+## License
+
+This repository has no license file. It has several contributors (see the contributor list), so reuse needs their agreement. Open an issue to ask about reuse.
